@@ -1,0 +1,41 @@
+# Usage
+#   Start:          docker compose up
+#   With helpers:   docker compose -f docker-compose.yml -f ./dev/docker-compose.dev.yml up
+#   Stop:           docker compose down
+#   Destroy:        docker compose -f docker-compose.yml -f ./dev/docker-compose.dev.yml down -v --remove-orphans
+
+name: supabase
+version: "3.8"
+
+services:
+  client:
+    image: recogito-studio-client:latest
+    restart: unless-stopped
+    container_name: client
+    ports:
+      - "8090:3000"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"       
+    environment:
+      - PUBLIC_SUPABASE=${PUBLIC_SUPABASE}
+      - SUPABASE_SERVERCLIENT_URL=${SUPABASE_SERVERCLIENT_URL}
+      - PUBLIC_SUPABASE_API_KEY=${ANON_KEY}
+      - PUBLIC_USERSNAP_GLOBAL_API_KEY=${USERSNAP_GLOBAL_API_KEY}
+      - PUBLIC_USERSNAP_PROJECT_API_KEY=${USERSNAP_PROJECT_API_KEY}
+      - ROOM_SECRET=${ROOM_SECRET}
+      - PUBLIC_IIIF_CANTALOUPE_PATH=${PUBLIC_IIIF_CANTALOUPE_PATH}
+      - MAIL_HOST=${SMTP_HOST}
+      - MAIL_PORT=${SMTP_PORT}
+      - MAIL_USERNAME=${SMTP_USER}
+      - MAIL_PASSWORD=${SMTP_PASS}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS}
+      - INVITE_CRYPTO_KEY=${INVITE_CRYPTO_KEY}
+      - TRIGGER_SERVER_URL=${TRIGGER_SERVER_URL}
+      - TRIGGER_SECRET_KEY=${TRIGGER_SECRET_KEY}
+      - TRIGGER_PROJECT_ID=${TRIGGER_PROJECT_ID}
+      - NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/geant-tls-rsa-1.crt
+    volumes:
+      - /usr/local/share/ca-certificates/geant-tls-rsa-1.crt:/usr/local/share/ca-certificates/geant-tls-rsa-1.crt:ro
